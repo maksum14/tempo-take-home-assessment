@@ -49,10 +49,10 @@ only grows, that's a blocker for prod.
 
 Unless there's a strong reason to write our own, I'd just use Caffeine, it covers all of the above:
 
-```kotlin
+```
 val cache = Caffeine.newBuilder()
-    .maximumSize(10_000)
-    .expireAfterWrite(Duration.ofMinutes(1))
+    .maximumSize(10_000) //env variable
+    .expireAfterWrite(Duration.ofMinutes(1)) //env variable
     .recordStats()
     .build<K, V>()
 ```
