@@ -6,6 +6,7 @@ The original assignment files, unchanged, are in [`assignment/`](assignment):
    implement `Hierarchy.filter()` and add test cases.
 2. **SimpleCache** — [`assignment/SimpleCache.md`](assignment/SimpleCache.md):
    review a cache implementation for a highly concurrent application.
+   Review comments are inline in that file, marked with `// REVIEW`.
 
 The Hierarchy code is also split into a Gradle project, ready to work on:
 
