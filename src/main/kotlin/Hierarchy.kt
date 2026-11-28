@@ -63,9 +63,28 @@ interface Hierarchy {
  * A node is present in the filtered hierarchy iff its node ID passes the predicate and all of its ancestors pass it as well.
  */
 fun Hierarchy.filter(nodeIdPredicate: (Int) -> Boolean): Hierarchy {
-  // todo implement
-  return ArrayBasedHierarchy(IntArray(0), IntArray(0))
-}
+    val filteredIds = IntArray(size)
+    val filteredDepths = IntArray(size)
+    var count = 0
+
+    var i = 0
+    while (i < size) {
+        val depth = depth(i)
+        if (nodeIdPredicate(nodeId(i))) {
+            // node passes, and we got here, so all its ancestors passed too
+            filteredIds[count] = nodeId(i)
+            filteredDepths[count] = depth
+            count++
+            i++
+        } else {
+            // node fails -> skip its whole subtree
+            var j = i + 1
+            while (j<size && depth(j) > depth) j++
+            i = j
+        }
+    }
+
+    return ArrayBasedHierarchy(filteredIds.copyOf(count), filteredDepths.copyOf(count))}
 
 class ArrayBasedHierarchy(
   private val myNodeIds: IntArray,
